@@ -9,6 +9,7 @@ import TodoForm from './TodoForm.vue';
 import { ref } from 'vue';
 import type { Todo } from '@/db/types';
 import type { Ref } from 'vue';
+import { scheduleNotification, requestNotificationPermission } from '@/services/notifications';
 
 const todosStore = useTodosStore();
 const filtersStore = useFiltersStore();
@@ -27,9 +28,13 @@ useDraggable(todoListRef, todosStore.filteredTodos as unknown as Ref<Todo[] | un
 const showForm = ref(false);
 const editingTodo = ref<Todo | null>(null);
 
-function handleAddTodo(todo: Parameters<typeof todosStore.addTodo>[0]) {
-  todosStore.addTodo(todo);
+async function handleAddTodo(todo: Parameters<typeof todosStore.addTodo>[0]) {
+  const id = await todosStore.addTodo(todo);
   showForm.value = false;
+  // Schedule notification if reminder is set
+  if (todo.reminderAt) {
+    await scheduleNotificationFromReminder(id, todo.title, todo.reminderAt);
+  }
 }
 
 function handleEditTodo(todo: Todo) {
@@ -37,12 +42,25 @@ function handleEditTodo(todo: Todo) {
   showForm.value = true;
 }
 
-function handleUpdateTodo(todo: Parameters<typeof todosStore.updateTodo>[1]) {
+async function handleUpdateTodo(todo: Parameters<typeof todosStore.updateTodo>[1]) {
   if (editingTodo.value?.id) {
-    todosStore.updateTodo(editingTodo.value.id, todo);
+    await todosStore.updateTodo(editingTodo.value.id, todo);
+    // Schedule notification if reminder is set
+    if (todo.reminderAt) {
+      await scheduleNotificationFromReminder(editingTodo.value.id, editingTodo.value.title, todo.reminderAt);
+    }
   }
   editingTodo.value = null;
   showForm.value = false;
+}
+
+async function scheduleNotificationFromReminder(todoId: number, title: string, reminderAt: Date) {
+  const delayMs = new Date(reminderAt).getTime() - Date.now();
+  if (delayMs <= 0) return; // Past reminder, skip
+  const granted = await requestNotificationPermission();
+  if (granted) {
+    scheduleNotification(todoId, title, delayMs);
+  }
 }
 </script>
 
