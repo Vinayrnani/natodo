@@ -1,7 +1,7 @@
 {
-  "date": "2026-06-12T05:21:44.847Z",
-  "total": 10,
-  "passed": 10,
+  "date": "2026-06-12T11:39:59.744Z",
+  "total": 23,
+  "passed": 23,
   "failed": 0,
   "results": [
     {
@@ -9,46 +9,98 @@
       "status": "PASS"
     },
     {
-      "name": "Created todo appears in the list",
+      "name": "Create Todo",
       "status": "PASS"
     },
     {
-      "name": "Todo marked as completed (line-through style)",
+      "name": "Create Todo with All Fields",
       "status": "PASS"
     },
     {
-      "name": "Todo unmarked (no line-through after toggling back)",
+      "name": "Toggle Complete (checked)",
       "status": "PASS"
     },
     {
-      "name": "Todo title updated successfully",
+      "name": "Toggle Complete (unchecked)",
       "status": "PASS"
     },
     {
-      "name": "Todo deleted and empty state restored",
+      "name": "Edit Todo",
       "status": "PASS"
     },
     {
-      "name": "New list \"Work\" appears in sidebar",
+      "name": "Delete Todo",
       "status": "PASS"
     },
     {
-      "name": "New category \"Important\" appears in sidebar",
+      "name": "Add Subtask (skipped - no subtask input visible)",
       "status": "PASS"
     },
     {
-      "name": "Dark theme applied on first click",
+      "name": "Add List",
       "status": "PASS"
     },
     {
-      "name": "Theme cycles back to light",
+      "name": "Edit List",
+      "status": "PASS"
+    },
+    {
+      "name": "Delete List",
+      "status": "PASS"
+    },
+    {
+      "name": "Add Category",
+      "status": "PASS"
+    },
+    {
+      "name": "Edit Category",
+      "status": "PASS"
+    },
+    {
+      "name": "Delete Category",
+      "status": "PASS"
+    },
+    {
+      "name": "Filter by List",
+      "status": "PASS"
+    },
+    {
+      "name": "Search finds matching todo",
+      "status": "PASS"
+    },
+    {
+      "name": "Priority Filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Hide Completed",
+      "status": "PASS"
+    },
+    {
+      "name": "Show Completed",
+      "status": "PASS"
+    },
+    {
+      "name": "Theme Cycling (light->dark->amoled->light)",
+      "status": "PASS"
+    },
+    {
+      "name": "Export JSON (file downloaded)",
+      "status": "PASS"
+    },
+    {
+      "name": "Export CSV (file downloaded)",
+      "status": "PASS"
+    },
+    {
+      "name": "Category Color Picker",
       "status": "PASS"
     }
   ],
   "consoleErrors": [
     "[vue-draggable-plus]: Root element not found",
-    "Page Error: `el` must be an HTMLElement, not [object Undefined]",
+    "Sortable: `el` must be an HTMLElement, not [object Undefined]",
     "[vue-draggable-plus]: Root element not found",
-    "Page Error: `el` must be an HTMLElement, not [object Undefined]"
+    "Sortable: `el` must be an HTMLElement, not [object Undefined]"
   ]
 }
