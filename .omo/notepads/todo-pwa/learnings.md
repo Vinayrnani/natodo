@@ -1,0 +1,36 @@
+
+- 2026-06-11: Added PWA configuration with vite-plugin-pwa
+  - Installed `vite-plugin-pwa` v1.3.0
+  - Created `public/manifest.json` with standalone display, blue theme (#3b82f6)
+  - Created `public/icons/` with 192x192 and 512x512 placeholder blue PNG icons
+  - Configured `VitePWA()` plugin with `registerType: 'autoUpdate'`, `manifest: false`, Workbox precaching
+  - Added PWA meta tags to `index.html`
+  - Build generates: `sw.js`, `workbox-*.js`, `registerSW.js`, copies manifest + icons to dist/
+  - 8 entries precached (70.52 KiB total)
+- 2026-06-11: Created todo CRUD store (src/stores/todos.ts)
+  - Pinia Composition API store with `useTodosStore`
+  - State: `todos` (Todo[]), `loading` (boolean)
+  - Computed: `filteredTodos` - filters by list, category, priority, completion status, and search query from filtersStore
+  - CRUD: `addTodo`, `updateTodo`, `deleteTodo` (cascade deletes subtasks), `toggleTodo`
+  - `loadTodos` fetches all from Dexie, `reorderTodos` batch-updates order field then reloads
+  - Added `paths` alias in `tsconfig.app.json` for `@/*` → `./src/*` (required for vue-tsc resolution)
+  - Note: TS 6.0 deprecates `baseUrl` - use `paths` alone (relative to tsconfig file location)
+
+- 2026-06-11: Created categories store at `src/stores/categories.ts`
+  - Pinia store using composition API (`defineStore`)
+  - CRUD: `addCategory`, `updateCategory`, `deleteCategory`, `loadCategories`
+  - `deleteCategory` reassigns todos to Uncategorized (sets `categoryId` to `undefined` via Dexie `.modify()`)
+  - `CATEGORY_COLORS` palette with 12 preset colors
+  - `reorderCategories` accepts ordered ID array, updates `order` field in batch
+  - TypeScript `paths` alias `@/*` must be in `tsconfig.app.json` for `vue-tsc` to resolve imports (Vite handles it at runtime, but TS needs it for build type-checking)
+  - Dexie `.modify({ key: null })` fails type-check when field is `number | undefined` — use `undefined` instead
+  - `ignoreDeprecations: "6.0"` needed in tsconfig to suppress `baseUrl` deprecation warning in TS 5.x
+
+- 2026-06-11: Created lists store at `src/stores/lists.ts`
+  - Pinia Composition API store with `useListsStore`
+  - State: `lists` (List[]), `loading` (boolean), `defaultListId` (number | null)
+  - `ensureDefaultList()`: creates "Inbox" list if no lists exist, otherwise sets `defaultListId` to first list by order
+  - CRUD: `addList` (auto-increments order), `updateList`, `deleteList` (reassigns todos to Inbox then deletes list)
+  - `reorderLists`: batch-updates `order` field for all lists, then reloads
+  - All mutations reload lists from DB after completing
+  - Used bare `paths` without `baseUrl` in tsconfig (TS 6.0 compatible - no deprecation warnings)
